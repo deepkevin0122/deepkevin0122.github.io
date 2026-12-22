@@ -23,21 +23,7 @@ const totalArchiveCount = allPosts.length + legacyArchive.length;
           <span class="hero-cn">{SITE.chineseName}</span>
           <span class="hero-handle">@{SITE.alias}</span>
         </h1>
-        <p class="hero-role">
-          {SITE.role}
-          {SITE.affiliationShort && (
-            <>
-              {', '}
-              <a href={SITE.affiliationUrl} target="_blank" rel="noopener noreferrer">{SITE.affiliationShort}</a>
-            </>
-          )}
-          {SITE.advisorName && (
-            <>
-              {' · Advised by '}
-              <a href={SITE.advisorUrl} target="_blank" rel="noopener noreferrer">{SITE.advisorName}</a>
-            </>
-          )}
-        </p>
+        <p class="hero-role">{SITE.role}{SITE.affiliationShort && (<>, <a href={SITE.affiliationUrl} target="_blank" rel="noopener noreferrer">{SITE.affiliationShort}</a></>)}{SITE.advisorName && (<> · Advised by <a href={SITE.advisorUrl} target="_blank" rel="noopener noreferrer">{SITE.advisorName}</a></>)}</p>
         <p class="hero-focus">{SITE.focusLine}</p>
       </div>
     </div>
