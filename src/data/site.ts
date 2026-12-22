@@ -25,7 +25,7 @@ export const SITE = {
   siteUrl: 'https://deepkevin0122.github.io',
   title: 'Xiaorui Zhao (赵肖睿) · Deep_Kevin — Robotics & Embodied AI',
   description:
-    'Academic homepage and bilingual technical blog of Xiaorui Zhao (赵肖睿 / Deep_Kevin), Ph.D. researcher in Computer Science & Engineering advised by Prof. Jiaya Jia, focusing on contact-rich robotic manipulation, interactive reinforcement learning, and Vision-Language-Action models.',
+    'Academic homepage and bilingual technical blog of Xiaorui Zhao (赵肖睿 / Deep_Kevin), Ph.D. researcher in Computer Science & Engineering at The Hong Kong University of Science and Technology (HKUST) advised by Prof. Jiaya Jia, focusing on contact-rich robotic manipulation, interactive reinforcement learning, and Vision-Language-Action models.',
   role: 'Ph.D. Researcher in Computer Science & Engineering',
   advisorName: 'Prof. Jiaya Jia',
   advisorUrl: 'https://jiaya.me/',
@@ -34,7 +34,9 @@ export const SITE = {
   githubUrl: 'https://github.com/deepkevin0122',
   csdnUrl: 'https://blog.csdn.net/deep_kevin',
   // Fill these in anytime to activate buttons automatically:
-  affiliation: '',
+  affiliation: 'The Hong Kong University of Science and Technology (HKUST)',
+  affiliationShort: 'HKUST',
+  affiliationUrl: 'https://cse.hkust.edu.hk/',
   scholarUrl: '',
   cvUrl: '',
   bioParagraphs: [
