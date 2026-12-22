@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, RESEARCH_THRUSTS, PUBLICATIONS, DOUBLE_BLIND_NOTE } from '../../data/site';
+---
+
+<BaseLayout
+  title={`Research & Projects — ${SITE.name}`}
+  description="Research directions, real-robot learning systems, and standalone paper project pages."
+>
+  <header class="page-head">
+    <h1>Research &amp; Systems</h1>
+    <p>
+      Core research thrusts in embodied intelligence, contact-rich physical manipulation, and
+      sample-efficient interactive reinforcement learning.
+    </p>
+  </header>
+
+  <section class="stack">
+    {RESEARCH_THRUSTS.map((t, idx) => (
+      <article class="card thrust-detail">
+        <div class="thrust-head">
+          <span class="thrust-num">0{idx + 1}</span>
+          <span class="pill pill-accent">{t.tag}</span>
+        </div>
+        <h2>{t.title}</h2>
+        <p>{t.description}</p>
+        <div class="kw-list">
+          {t.keywords.map((k) => <span class="pill">{k}</span>)}
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section class="pub-section">
+    <div class="section-heading">
+      <h2>Publications &amp; Interactive Project Pages</h2>
+    </div>
+    {PUBLICATIONS.length > 0 ? (
+      <div class="stack">
+        {PUBLICATIONS.map((pub) => (
+          <article class="card">
+            <span class="pill pill-accent">{pub.venue}</span>
+            <h3>{pub.title}</h3>
+            <p class="muted">{pub.authors}</p>
+            <p>{pub.summary}</p>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <div class="card">
+        <span class="pill pill-accent">Double-Blind Review Protection</span>
+        <p class="notice-text">{DOUBLE_BLIND_NOTE}</p>
+        <p class="muted small">
+          Standalone project pages (videos, interactive rollouts, BibTeX) will be hosted directly under
+          <code>deepkevin0122.github.io/projects/&lt;paper-slug&gt;/</code> upon release.
+        </p>
+      </div>
+    )}
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    margin-bottom: 2rem;
+  }
+  .page-head h1 {
+    margin: 0 0 0.45rem;
+    font-family: var(--font-serif);
+    font-size: 2rem;
+  }
+  .page-head p {
+    margin: 0;
+    color: var(--ink-secondary);
+    max-width: 680px;
+  }
+  .stack {
+    display: grid;
+    gap: 1.1rem;
+  }
+  .thrust-head {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 0.45rem;
+  }
+  .thrust-num {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+  }
+  .thrust-detail h2 {
+    margin: 0.15rem 0 0.5rem;
+    font-size: 1.24rem;
+  }
+  .thrust-detail p {
+    margin: 0 0 0.85rem;
+    color: var(--ink-secondary);
+  }
+  .kw-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .notice-text {
+    margin: 0.75rem 0 0.5rem;
+    color: var(--ink-secondary);
+  }
+  .muted {
+    color: var(--ink-muted);
+  }
+  .small {
+    font-size: 0.88rem;
+    margin: 0;
+  }
+</style>

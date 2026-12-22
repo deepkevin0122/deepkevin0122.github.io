@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title={`Privacy Policy — ${SITE.name}`}
+  description="Privacy Policy for deepkevin0122.github.io and personal research backup utilities."
+>
+  <article class="prose privacy-doc">
+    <h1>Privacy Policy / 隐私政策</h1>
+    <p class="updated">Last updated: December 22, 2026</p>
+
+    <h2>1. Website Browsing (deepkevin0122.github.io)</h2>
+    <p>
+      This website (<strong>deepkevin0122.github.io</strong>) is a static personal academic homepage and
+      technical blog hosted on GitHub Pages. It does <strong>not</strong> use advertising trackers,
+      third-party analytics scripts, or tracking cookies. Only a single local browser preference
+      (<code>localStorage.theme</code>) is stored locally on your device to remember your light/dark
+      theme choice.
+    </p>
+
+    <h2>2. Personal Research Sync Utility (Research Drive Rclone)</h2>
+    <p>
+      The personal OAuth desktop application <strong>Research Drive Rclone</strong> associated with
+      this domain is operated strictly for private, single-owner academic data backup and research
+      artifact synchronization by the site owner (<code>{SITE.email}</code>) between personal
+      workstations and the owner's own Google Drive storage.
+    </p>
+    <ul>
+      <li><strong>No third-party users:</strong> The tool is not offered as a public multi-user service.</li>
+      <li><strong>Zero data resale or sharing:</strong> Google Drive data accessed via OAuth is never sold, shared, or transferred to any third party.</li>
+      <li><strong>Local credential storage:</strong> OAuth tokens are stored solely on the owner's private encrypted workstations and can be revoked at any time from Google Account Security settings.</li>
+    </ul>
+
+    <h2>3. 中文说明</h2>
+    <p>
+      本站（<strong>deepkevin0122.github.io</strong>）为托管于 GitHub Pages 的纯静态个人学术主页与技术博客，不收集任何访客个人隐私数据，亦不植入第三方广告或统计追踪 Cookie。与本域名关联的个人桌面工具（<strong>Research Drive Rclone</strong>）仅限站点所有者本人用于科研数据与实验归档的自有 Google Drive 同步备份，不面向第三方用户开放，也不会向任何第三方共享或出售数据。
+    </p>
+
+    <h2>4. Contact / 联系方式</h2>
+    <p>
+      For any privacy questions, please contact <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+    </p>
+  </article>
+</BaseLayout>
+
+<style>
+  .privacy-doc {
+    max-width: 740px;
+  }
+  .updated {
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+  }
+</style>

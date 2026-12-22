@@ -1,0 +1,396 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+import legacyArchive from '../../data/csdn_legacy_archive.json';
+
+const mdPosts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) =>
+  (b.data.datetime || b.data.date).localeCompare(a.data.datetime || a.data.date)
+);
+
+interface UnifiedItem {
+  id: string;
+  title: string;
+  date: string;
+  year: string;
+  summary: string;
+  era: 'research' | 'algorithms' | 'oi-archive' | 'legacy';
+  tags: string[];
+  href: string;
+  external: boolean;
+}
+
+const fullItems: UnifiedItem[] = mdPosts.map((p) => ({
+  id: p.id,
+  title: p.data.title,
+  date: p.data.date,
+  year: p.data.date.slice(0, 4),
+  summary: p.data.summary || '',
+  era: p.data.era,
+  tags: p.data.tags || [],
+  href: `/blog/${p.id}/`,
+  external: false,
+}));
+
+const legacyItems: UnifiedItem[] = legacyArchive.map((it) => ({
+  id: `legacy-${it.id}`,
+  title: it.title,
+  date: it.date,
+  year: it.year,
+  summary: '',
+  era: 'legacy',
+  tags: ['CSDN Legacy Archive'],
+  href: it.url,
+  external: true,
+}));
+
+const allItems: UnifiedItem[] = [...fullItems, ...legacyItems].sort((a, b) =>
+  b.date.localeCompare(a.date)
+);
+
+const researchCount = fullItems.filter((x) => x.era === 'research').length;
+const fullCount = fullItems.length;
+const legacyCount = legacyItems.length;
+const totalCount = allItems.length;
+const years = Array.from(new Set(allItems.map((x) => x.year))).sort((a, b) => b.localeCompare(a));
+---
+
+<BaseLayout
+  title={`Blog & Technical Notes — ${SITE.name}`}
+  description={`Technical notes on robotics, reinforcement learning, VLAs, and a complete 2018–2026 archive of ${totalCount} posts.`}
+>
+  <header class="blog-head">
+    <h1>Blog &amp; Technical Notes</h1>
+    <p>
+      Bilingual notes spanning <strong>Robotics, RL &amp; VLAs (2025–2026)</strong> and my full
+      competitive programming &amp; algorithms journey from CSDN (<strong>2018–2026</strong>).
+    </p>
+    <div class="stats-bar">
+      <span class="pill pill-accent">{researchCount} Featured Robotics &amp; Math</span>
+      <span class="pill">{fullCount} Full Native Markdown Posts (2020–2026)</span>
+      <span class="pill">{legacyCount} Legacy CSDN Index Entries (2018–2020)</span>
+      <span class="pill">{totalCount} Total Searchable</span>
+    </div>
+  </header>
+
+  <section class="controls card">
+    <div class="search-wrap">
+      <input
+        id="blog-search"
+        type="search"
+        placeholder="Search across all 564 titles, tags, or years (e.g. VLA, HIL-SERL, AtCoder, 斯特林数, SAM)..."
+        autocomplete="off"
+      />
+      <span id="match-count" class="match-count">{fullCount} shown</span>
+    </div>
+
+    <div class="tab-row" role="tablist" aria-label="Blog collection filter">
+      <button class="tab-btn active" data-tab="full" type="button">
+        Full Markdown ({fullCount})
+      </button>
+      <button class="tab-btn" data-tab="research" type="button">
+        Robotics &amp; AI ({researchCount})
+      </button>
+      <button class="tab-btn" data-tab="legacy" type="button">
+        Legacy CSDN Archive 2018–2020 ({legacyCount})
+      </button>
+      <button class="tab-btn" data-tab="all" type="button">
+        All ({totalCount})
+      </button>
+    </div>
+
+    <div class="year-row" aria-label="Filter by year">
+      <button class="year-btn active" data-year="all" type="button">All Years</button>
+      {years.map((y) => (
+        <button class="year-btn" data-year={y} type="button">{y}</button>
+      ))}
+    </div>
+  </section>
+
+  <section id="blog-list" class="archive-list">
+    {allItems.map((item) => (
+      <a
+        class="archive-row"
+        href={item.href}
+        target={item.external ? '_blank' : undefined}
+        rel={item.external ? 'noopener noreferrer' : undefined}
+        data-era={item.era}
+        data-year={item.year}
+        data-external={item.external ? '1' : '0'}
+        data-haystack={`${item.title} ${item.tags.join(' ')} ${item.date} ${item.summary}`.toLowerCase()}
+        style={item.external ? 'display:none;' : undefined}
+      >
+        <time datetime={item.date}>{item.date}</time>
+        <div class="archive-body">
+          <div class="archive-title">
+            <span>{item.title}</span>
+            {item.external && <span class="ext-badge">CSDN ↗</span>}
+          </div>
+          {item.summary && <div class="archive-summary">{item.summary}</div>}
+        </div>
+        <div class="archive-tags">
+          {item.era === 'research' && <span class="pill pill-accent">Research</span>}
+          {!item.external && item.tags.slice(0, 2).map((tag) => <span class="pill">{tag}</span>)}
+        </div>
+      </a>
+    ))}
+  </section>
+
+  <p id="empty-state" class="empty-state" style="display:none;">
+    No posts match the current search and filter. Try switching to <strong>All ({totalCount})</strong> or clearing your query.
+  </p>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const searchEl = document.getElementById('blog-search');
+    const countEl = document.getElementById('match-count');
+    const emptyEl = document.getElementById('empty-state');
+    const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
+    const yearBtns = Array.from(document.querySelectorAll('.year-btn'));
+    const rows = Array.from(document.querySelectorAll('.archive-row'));
+
+    const params = new URLSearchParams(window.location.search);
+    let activeTab = params.get('tab') || 'full';
+    if (!['full', 'research', 'legacy', 'all'].includes(activeTab)) activeTab = 'full';
+    let activeYear = 'all';
+
+    function syncButtons() {
+      tabBtns.forEach((b) => b.classList.toggle('active', b.dataset.tab === activeTab));
+      yearBtns.forEach((b) => b.classList.toggle('active', b.dataset.year === activeYear));
+    }
+
+    function applyFilter() {
+      const q = (searchEl?.value || '').trim().toLowerCase();
+      // If user types a query while on default 'full' tab and year='all', search across ALL 564 unless they explicitly clicked 'research' or 'legacy'
+      const effectiveTab = q && activeTab === 'full' ? 'all' : activeTab;
+      let shown = 0;
+
+      for (const row of rows) {
+        const era = row.dataset.era || '';
+        const year = row.dataset.year || '';
+        const isExt = row.dataset.external === '1';
+        const hay = row.dataset.haystack || '';
+
+        let tabMatch = true;
+        if (effectiveTab === 'full') tabMatch = !isExt;
+        else if (effectiveTab === 'research') tabMatch = era === 'research';
+        else if (effectiveTab === 'legacy') tabMatch = isExt;
+
+        const yearMatch = activeYear === 'all' || year === activeYear;
+        const queryMatch = !q || hay.includes(q);
+        const visible = tabMatch && yearMatch && queryMatch;
+        row.style.display = visible ? '' : 'none';
+        if (visible) shown += 1;
+      }
+
+      if (countEl) {
+        countEl.textContent = q && activeTab === 'full'
+          ? `${shown} matches (across all 564)`
+          : `${shown} shown`;
+      }
+      if (emptyEl) emptyEl.style.display = shown === 0 ? 'block' : 'none';
+    }
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.dataset.tab || 'full';
+        syncButtons();
+        applyFilter();
+      });
+    });
+
+    yearBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeYear = btn.dataset.year || 'all';
+        // If user clicks 2018 or 2019 while on 'full' tab, automatically switch to 'all' so they see those years!
+        if ((activeYear === '2018' || activeYear === '2019') && activeTab === 'full') {
+          activeTab = 'all';
+        }
+        syncButtons();
+        applyFilter();
+      });
+    });
+
+    searchEl?.addEventListener('input', applyFilter);
+    syncButtons();
+    applyFilter();
+  })();
+</script>
+
+<style>
+  .blog-head {
+    margin-bottom: 1.6rem;
+  }
+  .blog-head h1 {
+    margin: 0 0 0.45rem;
+    font-family: var(--font-serif);
+    font-size: 2rem;
+  }
+  .blog-head p {
+    margin: 0 0 0.9rem;
+    color: var(--ink-secondary);
+    max-width: 740px;
+  }
+  .stats-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin-bottom: 1.4rem;
+  }
+  .search-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  #blog-search {
+    flex: 1;
+    width: 100%;
+    padding: 0.62rem 0.85rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 0.94rem;
+    font-family: var(--font-sans);
+  }
+  #blog-search:focus {
+    outline: 2px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    border-color: var(--accent);
+  }
+  .match-count {
+    flex-shrink: 0;
+    font-size: 0.82rem;
+    font-family: var(--font-mono);
+    color: var(--ink-muted);
+  }
+
+  .tab-row,
+  .year-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .tab-btn,
+  .year-btn {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--ink-secondary);
+    border-radius: 7px;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    transition: all 0.14s ease;
+  }
+  .tab-btn {
+    padding: 0.38rem 0.75rem;
+    font-size: 0.86rem;
+    font-weight: 500;
+  }
+  .year-btn {
+    padding: 0.22rem 0.56rem;
+    font-size: 0.8rem;
+    font-family: var(--font-mono);
+  }
+  .tab-btn:hover,
+  .year-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .tab-btn.active,
+  .year-btn.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+
+  .archive-list {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-elev);
+    overflow: hidden;
+  }
+  .archive-row {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 0.9rem;
+    padding: 0.82rem 1.1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--ink);
+  }
+  .archive-row:last-child {
+    border-bottom: none;
+  }
+  .archive-row:hover {
+    background: var(--bg-subtle);
+  }
+  .archive-row time {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    padding-top: 0.18rem;
+  }
+  .archive-title {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-weight: 600;
+    font-size: 0.96rem;
+    line-height: 1.45;
+  }
+  .archive-row:hover .archive-title {
+    color: var(--accent);
+  }
+  .ext-badge {
+    font-size: 0.73rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    padding: 0.05rem 0.4rem;
+    border-radius: 4px;
+  }
+  .archive-summary {
+    margin-top: 0.2rem;
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .archive-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.35rem;
+  }
+  .empty-state {
+    text-align: center;
+    color: var(--ink-muted);
+    margin: 2rem 0;
+  }
+
+  @media (max-width: 760px) {
+    .search-wrap {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .archive-row {
+      grid-template-columns: 1fr;
+      gap: 0.3rem;
+    }
+    .archive-tags {
+      justify-content: flex-start;
+    }
+  }
+</style>
