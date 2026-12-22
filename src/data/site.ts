@@ -18,14 +18,14 @@ export interface Publication {
 }
 
 export const SITE = {
-  name: 'Rui Xiao',
-  chineseName: '肖睿',
+  name: 'Xiaorui Zhao',
+  chineseName: '赵肖睿',
   handle: 'deepkevin0122',
-  alias: 'Kevin',
+  alias: 'Deep_Kevin',
   siteUrl: 'https://deepkevin0122.github.io',
-  title: 'Rui Xiao (肖睿) — Robotics & Embodied AI',
+  title: 'Xiaorui Zhao (赵肖睿) · Deep_Kevin — Robotics & Embodied AI',
   description:
-    'Academic homepage and bilingual technical blog of Rui Xiao (肖睿), Ph.D. researcher in Computer Science & Engineering focusing on contact-rich robotic manipulation, interactive reinforcement learning, and Vision-Language-Action models.',
+    'Academic homepage and bilingual technical blog of Xiaorui Zhao (赵肖睿 / Deep_Kevin), Ph.D. researcher in Computer Science & Engineering focusing on contact-rich robotic manipulation, interactive reinforcement learning, and Vision-Language-Action models.',
   role: 'Ph.D. Researcher in Computer Science & Engineering',
   focusLine: 'Robotics · Interactive Real-Robot RL · Contact-Rich Manipulation · VLA Post-Training',
   email: 'deepkevin0122@gmail.com',
@@ -73,7 +73,7 @@ export const PUBLICATIONS: Publication[] = [
   // Example entry when ready to publish:
   // {
   //   title: 'Your Accepted Paper Title',
-  //   authors: 'Rui Xiao, ...',
+  //   authors: 'Xiaorui Zhao, ...',
   //   venue: 'RSS / CoRL / ICRA 2027',
   //   year: 2027,
   //   projectUrl: '/projects/paper-slug/',

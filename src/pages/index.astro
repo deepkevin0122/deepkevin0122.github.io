@@ -16,11 +16,12 @@ const totalArchiveCount = allPosts.length + legacyArchive.length;
 <BaseLayout title={SITE.title} description={SITE.description}>
   <section class="hero">
     <div class="hero-top">
-      <div class="hero-monogram" aria-hidden="true">RX</div>
+      <div class="hero-monogram" aria-hidden="true">XZ</div>
       <div>
         <h1>
           {SITE.name}
           <span class="hero-cn">{SITE.chineseName}</span>
+          <span class="hero-handle">@{SITE.alias}</span>
         </h1>
         <p class="hero-role">{SITE.role}</p>
         <p class="hero-focus">{SITE.focusLine}</p>
@@ -35,7 +36,7 @@ const totalArchiveCount = allPosts.length + legacyArchive.length;
       <a class="action-pill primary" href={`mailto:${SITE.email}`}>Email</a>
       <a class="action-pill" href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">GitHub (@{SITE.handle})</a>
       <a class="action-pill" href="/blog/">Technical Blog ({totalArchiveCount} posts)</a>
-      <a class="action-pill" href={SITE.csdnUrl} target="_blank" rel="noopener noreferrer">CSDN Archive</a>
+      <a class="action-pill" href={SITE.csdnUrl} target="_blank" rel="noopener noreferrer">CSDN (@{SITE.alias})</a>
       {SITE.scholarUrl && (
         <a class="action-pill" href={SITE.scholarUrl} target="_blank" rel="noopener noreferrer">Google Scholar</a>
       )}
@@ -175,6 +176,14 @@ const totalArchiveCount = allPosts.length + legacyArchive.length;
     font-weight: 500;
     color: var(--ink-muted);
   }
+  .hero-handle {
+    margin-left: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--accent);
+    vertical-align: middle;
+  }
   .hero-role {
     margin: 0.25rem 0 0.1rem;
     font-size: 1.02rem;
@@ -234,6 +243,9 @@ const totalArchiveCount = allPosts.length + legacyArchive.length;
     display: flex;
     flex-direction: column;
     gap: 0.55rem;
+  }
+  .thrust-card .pill {
+    align-self: flex-start;
   }
   .thrust-card h3 {
     margin: 0.2rem 0 0;

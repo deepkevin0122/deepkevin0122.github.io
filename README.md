@@ -1,6 +1,6 @@
 # deepkevin0122.github.io
 
-Personal academic homepage and bilingual (EN/ZH) technical blog of **Rui Xiao (肖睿)**, built with **Astro 5**, self-hosted **KaTeX**, and **Shiki** syntax highlighting, deployed automatically via GitHub Actions to [https://deepkevin0122.github.io](https://deepkevin0122.github.io).
+Personal academic homepage and bilingual (EN/ZH) technical blog of **Xiaorui Zhao (赵肖睿 / Deep_Kevin)**, built with **Astro 5**, self-hosted **KaTeX**, and **Shiki** syntax highlighting, deployed automatically via GitHub Actions to [https://deepkevin0122.github.io](https://deepkevin0122.github.io).
 
 ## Structure
 
