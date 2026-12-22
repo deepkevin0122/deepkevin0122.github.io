@@ -23,12 +23,26 @@ const totalArchiveCount = allPosts.length + legacyArchive.length;
           <span class="hero-cn">{SITE.chineseName}</span>
           <span class="hero-handle">@{SITE.alias}</span>
         </h1>
-        <p class="hero-role">{SITE.role}</p>
+        <p class="hero-role">
+          {SITE.role}
+          {SITE.advisorName && (
+            <>
+              {' · Advised by '}
+              <a href={SITE.advisorUrl} target="_blank" rel="noopener noreferrer">{SITE.advisorName}</a>
+            </>
+          )}
+        </p>
         <p class="hero-focus">{SITE.focusLine}</p>
       </div>
     </div>
 
     <div class="hero-bio">
+      <p>
+        I am a Ph.D. researcher in Computer Science &amp; Engineering, fortunate to be advised by{' '}
+        <a href={SITE.advisorUrl} target="_blank" rel="noopener noreferrer">{SITE.advisorName}</a>,
+        working on embodied intelligence and physical robotic manipulation. My research aims to make
+        real-world robot learning sample-efficient, trustworthy, and resilient under tight physical contact.
+      </p>
       {SITE.bioParagraphs.map((p) => <p>{p}</p>)}
     </div>
 

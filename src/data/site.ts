@@ -25,8 +25,10 @@ export const SITE = {
   siteUrl: 'https://deepkevin0122.github.io',
   title: 'Xiaorui Zhao (赵肖睿) · Deep_Kevin — Robotics & Embodied AI',
   description:
-    'Academic homepage and bilingual technical blog of Xiaorui Zhao (赵肖睿 / Deep_Kevin), Ph.D. researcher in Computer Science & Engineering focusing on contact-rich robotic manipulation, interactive reinforcement learning, and Vision-Language-Action models.',
+    'Academic homepage and bilingual technical blog of Xiaorui Zhao (赵肖睿 / Deep_Kevin), Ph.D. researcher in Computer Science & Engineering advised by Prof. Jiaya Jia, focusing on contact-rich robotic manipulation, interactive reinforcement learning, and Vision-Language-Action models.',
   role: 'Ph.D. Researcher in Computer Science & Engineering',
+  advisorName: 'Prof. Jiaya Jia',
+  advisorUrl: 'https://jiaya.me/',
   focusLine: 'Robotics · Interactive Real-Robot RL · Contact-Rich Manipulation · VLA Post-Training',
   email: 'deepkevin0122@gmail.com',
   githubUrl: 'https://github.com/deepkevin0122',
@@ -36,7 +38,6 @@ export const SITE = {
   scholarUrl: '',
   cvUrl: '',
   bioParagraphs: [
-    'I am a Ph.D. researcher in Computer Science & Engineering working on embodied intelligence and physical robotic manipulation. My research aims to make real-world robot learning sample-efficient, trustworthy, and resilient under tight physical contact.',
     'Currently, I focus on value calibration for human-in-the-loop reinforcement learning on physical manipulators, contact-rich precision assembly under pose uncertainty, and scalable distributed post-training of Vision-Language-Action (VLA) policies.',
     'Before my graduate research in robotics, I spent years in competitive programming (OI / ICPC) and theoretical algorithms—writing hundreds of technical notes on number theory, combinatorics, graph algorithms, and data structures, now archived alongside my recent robotics and RL reading notes in the blog.',
   ],
